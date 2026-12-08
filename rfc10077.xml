@@ -240,7 +240,7 @@ Original:
       otherwise, the node <bcp14>MUST</bcp14> enable CLAT if the node has not already
       obtained a non-link-local IPv4 address by the time it discovers the
       NAT64 prefix. The node <bcp14>SHOULD NOT</bcp14> wait for an explicit (DHCP Option 108)
-      or an implicit (DHCP timeouts) indication that native IPv4 connectivity
+      or an implicit (DHCP timeouts) indication that plain IPv4 connectivity
       is not available. However, to mitigate attacks described in 
       <xref target="RFC7050" section="7"/>, the node <bcp14>MAY</bcp14> delay enabling CLAT if the NAT64
       prefix was discovered via DNS <xref target="RFC7050" /> only. Such a
@@ -266,7 +266,7 @@ Original:
       connectivity becomes available (e.g., an IPv4 address received via
       DHCP). If the node is not explicitly configured to prefer CLAT over
       plain IPv4 by an administrator, the node <bcp14>MUST</bcp14> disable the CLAT instance
-      immediately upon obtaining a native IPv4 default gateway on the
+      immediately upon obtaining a plain IPv4 default gateway on the
       interface served by that instance.</t>
 
       <t>Disabling CLAT when plain IPv4 connectivity is available can be

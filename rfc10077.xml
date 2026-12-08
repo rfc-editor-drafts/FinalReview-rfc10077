@@ -750,11 +750,11 @@ Perhaps:
 
           <li>
             <t>The router (or routers) advertising the PIO used to form the
-            CLAT address</t>
+            CLAT address has done one of the following:</t>
 
             <ul>
               <li>
-                <t>has changed its state from being reachable or probably
+                <t>changed its state from being reachable or probably
                 reachable to being unknown or suspect (i.e., its Neighbor
                 Cache entry moved to the 'INCOMPLETE' state or ceased to
                 exist; see <xref target="RFC4861" section="6.3.6"/>).</t>

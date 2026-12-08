@@ -86,7 +86,7 @@ Original:
 -->
       <t>464XLAT is widely deployed in 3GPP networks (as described in 
       <xref section="4.2" target="RFC6877"/>) where user equipment (UE) such as
-      mobile phones and customer equipment (CE) routers perform the
+      mobile phones and customer edge (CE) routers perform the
       customer-side translator (CLAT) function, providing an IPv4 address and
       default route for applications and tethered devices. Enabling 464XLAT
       allowed mobile operators to transition UE to IPv6-only mode, where UE

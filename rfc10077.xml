@@ -334,9 +334,9 @@ Perhaps:
    applications only or to the CLAT's use of stateful NAT44 when extending network
    connectivity downstream.
 -->
-        <t>This section only applies to a single dedicated IPv4 address which
-        a CLAT instance uses for providing network connectivity only to local
-        applications or using stateful NAT44 when extending network
+<t>This section only applies to a single dedicated IPv4 address that
+a CLAT instance uses either to provide network connectivity to local
+applications or for stateful NAT44 when extending network
         connectivity downstream.</t>
 
         <t>A CLAT instance needs a single IPv4 CLAT address and a single

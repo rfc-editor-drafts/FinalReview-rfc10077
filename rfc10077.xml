@@ -7,7 +7,7 @@
  <!ENTITY wj     "&#8288;">
 ]> 
 
-<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" docName="draft-ietf-v6ops-claton-16" number="10077" ipr="trust200902" obsoletes="" submissionType="IETF" updates="6877, 8585" version="3" xml:lang="en" consensus="true" symRefs="true" sortRefs="false" tocInclude="true">
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" docName="draft-ietf-v6ops-claton-16" number="10077" ipr="trust200902" obsoletes="" submissionType="IETF" updates="6877, 8585" version="3" xml:lang="en" consensus="true" symRefs="true" sortRefs="true" tocInclude="true">
 
   <front>
     <title abbrev="claton">464XLAT Customer-side Translator (CLAT): Node
@@ -1044,10 +1044,6 @@ Perhaps:
       <t>This document has no IANA actions.</t>
     </section>
   </middle>
-
-<!-- [rfced] Would you like the references to be alphabetized
-or left in their current order?
--->
 
   <back>
     <displayreference target="I-D.ietf-6man-slaac-renum" to="SLAAC-RENUM"/>

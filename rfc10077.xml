@@ -691,7 +691,7 @@ https://authors.ietf.org/en/reference-style-guidance#subseries-best-current-prac
       <t>Creating a single CLAT instance significantly simplifies the CLAT
       state machine. However, this approach may concentrate all traffic from
       that instance onto the same first-hop router and NAT64 device in some
-      multihomed topologies. As traffic shifts from CLAT to native IPv6, this
+      multihomed topologies. As traffic shifts from CLAT to plain IPv6, this
       drawback becomes less significant and does not justify the added
       complexity of multiple instances.</t>
 
@@ -998,10 +998,10 @@ Perhaps:
       network administrators can deploy DHCPv4-related security features even
       if the network is expected to operate in IPv6-only mode.</t>
 
-      <t>As discussed, disabling CLAT when native IPv4 connectivity is present
+      <t>As discussed, disabling CLAT when plain IPv4 connectivity is present
       helps mitigate RA-based attacks but enables DHCPv4-based attack vectors
       if the network lacks Layer 2 security features. The choice between
-      disabling CLAT when native IPv4 connectivity is present and keeping it
+      disabling CLAT when plain IPv4 connectivity is present and keeping it
       enabled is dictated by the threat model and risk assessment. At the time
       of this document's publication, it is much more likely that an IPv4-only
       network lacks IPv6 security than an IPv6-only network not having IPv4

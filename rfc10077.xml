@@ -75,15 +75,7 @@
   <middle>
     <section>
       <name>Introduction</name>
-<!-- [rfced] Section 1. In the following sentence, should "customer equipment (CE) routers" be "customer edge (CE) routers" instead?
 
-Original:
-   464XLAT is widely deployed in 3GPP networks (as described in
-   Section 4.2 of [RFC6877]) where User Equipment (UE) such as mobile
-   phones and customer equipment (CE) routers perform the customer-side
-   translation (CLAT) function, providing an IPv4 address and default
-   route for applications and tethered devices.  
--->
       <t>464XLAT is widely deployed in 3GPP networks (as described in 
       <xref section="4.2" target="RFC6877"/>) where user equipment (UE) such as
       mobile phones and customer edge (CE) routers perform the
@@ -320,20 +312,7 @@ Original:
         dedicated CLAT IPv4 address, which is then statelessly translated to a
         single, dedicated IPv6 address. In both cases, even with stateful
         NAT44, translation between IPv4 and IPv6 is stateless.</t>
-<!-- [rfced] Section 6.1. We're having difficulty parsing the following sentence. It seems that "This section" applies to two scenarios.
 
-Original:
-   This section only applies to a single dedicated IPv4 address which a
-   CLAT instance uses for providing network connectivity only to local
-   applications or using stateful NAT44 when extending network
-   connectivity downstream.
-
-Perhaps:
-   This section applies either to a single, dedicated IPv4 address that a
-   CLAT instance uses to provide network connectivity to local
-   applications only or to the CLAT's use of stateful NAT44 when extending network
-   connectivity downstream.
--->
 <t>This section only applies to a single dedicated IPv4 address that
 a CLAT instance uses either to provide network connectivity to local
 applications or for stateful NAT44 when extending network
@@ -593,11 +572,7 @@ applications or for stateful NAT44 when extending network
       <t>IPv6 multihoming, particularly when multiple routers on the same link
       advertise different prefixes in Prefix Information Options (PIOs),
       presents a complex and not yet fully resolved challenge.</t>
-<!-- [rfced] Please review. Is the following referring to BCP 28 as a
-whole or just RFC 2827? See guidance for referencing subseries
-documents:
-https://authors.ietf.org/en/reference-style-guidance#subseries-best-current-practices-bcps-and-internet-standards-stds
--->
+
       <t>When routers on a given link are managed independently (e.g., by
       different ISPs), the resulting set of configuration parameters received
       by a host can be difficult to utilize without creating a complex and
@@ -721,32 +696,6 @@ https://authors.ietf.org/en/reference-style-guidance#subseries-best-current-prac
             <t>A prefix used to form the CLAT address becomes deprecated or
             invalid <xref target="RFC4862"/>.</t>
           </li>
-<!-- [rfced] Section 7.1. In the following list, does one or both of the listed events signal link renumbering?
-
-Original:
-
-   *  The router (or routers) advertising the PIO used to form the CLAT
-      address
-
-      -  has changed its state from being reachable or probably
-         reachable to being unknown or suspect (i.e., its Neighbor Cache
-         entry moved to the 'INCOMPLETE' state or ceased to exist; see
-         Section 6.3.6 of [RFC4861]).
-
-      -  ceased to be a router (see Section 7.3.3 of [RFC4861]).
-
-Perhaps:
-
-   *  The router (or routers) advertising the PIO used to form the CLAT
-      address has done one of the following:
-
-      -  changed its state from being reachable or probably
-         reachable to being unknown or suspect (i.e., its Neighbor Cache
-         entry moved to the 'INCOMPLETE' state or ceased to exist; see
-         Section 6.3.6 of [RFC4861]).
-
-      -  ceased to be a router (see Section 7.3.3 of [RFC4861]).
--->
 
           <li>
             <t>The router (or routers) advertising the PIO used to form the
@@ -1164,18 +1113,5 @@ Perhaps:
       all contribution.</t>
     </section>
   </back>
-  <!-- [rfced] Terminology. 
-  NAT44 - How should the term NAT44 be expanded? Is there an RFC that should be cited for it? 
-  -->
-  <!-- [rfced] FYI - We have added expansions for the following
-  abbreviations per Section 3.6 of RFC 7322 ("RFC Style Guide").
-  Please review each expansion in the document carefully to
-  ensure correctness.
- 
-  DHCPv6-PD - DHCPv6 Prefix Delegation 
-  DS-Lite - Dual-Stack Lite
-  NAT64 - Network Address and Protocol Translation from IPv6 Clients to IPv4 Servers
-  -->
-  
-  
+
 </rfc>

@@ -985,7 +985,7 @@ Perhaps:
         </li>
 
         <li>
-          <t>A man-in-the-middle attack by acting as an IPv4 default gateway
+          <t>An on-path attack by acting as an IPv4 default gateway
           for the victim node.</t>
         </li>
       </ul>
@@ -1164,14 +1164,6 @@ Perhaps:
       all contribution.</t>
     </section>
   </back>
-  <!-- [rfced] Please review the "Inclusive Language" portion of the online 
-  Style Guide <https://www.rfc-editor.org/authors/rfc-style-guide/#inclusive-language>
-  and let us know if any changes are needed.  Updates of this nature typically
-  result in more precise language, which is helpful for readers.
-  
-  For example, please consider whether the following should be updated: 
-  native and man-in-the-middle
-  -->
   <!-- [rfced] Terminology. 
   NAT44 - How should the term NAT44 be expanded? Is there an RFC that should be cited for it? 
   -->

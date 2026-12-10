@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>RFC 10077: 464XLAT Customer-side Translator (CLAT): Node Behavior and Recommendations</title>
+<title>RFC 10077: 464XLAT Customer-Side Translator (CLAT): Node Behavior and Recommendations</title>
 <meta content="Lorenzo Colitti" name="author">
 <meta content="Jen Linkova" name="author">
 <meta content="Tommy Jensen" name="author">
@@ -1243,7 +1243,7 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left">RFC 10077</td>
 <td class="center">claton</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Colitti, et al.</td>
@@ -1265,7 +1265,7 @@ li > p:last-of-type:only-child {
 <dd class="category">Standards Track</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11" class="published">November 2026</time>
+<time datetime="2026-12" class="published">December 2026</time>
     </dd>
 <dt class="label-issn">ISSN:</dt>
 <dd class="issn">2070-1721</dd>
@@ -1287,7 +1287,7 @@ li > p:last-of-type:only-child {
 </dl>
 </div>
 <h1 id="rfcnum">RFC 10077</h1>
-<h1 id="title">464XLAT Customer-side Translator (CLAT): Node Behavior and Recommendations</h1>
+<h1 id="title">464XLAT Customer-Side Translator (CLAT): Node Behavior and Recommendations</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">464XLAT defines an architecture for providing IPv4 connectivity
@@ -1440,7 +1440,7 @@ li > p:last-of-type:only-child {
       </h2>
 <p id="section-1-1">464XLAT is widely deployed in 3GPP networks (as described in 
       <span><a href="https://www.rfc-editor.org/rfc/rfc6877#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC6877" class="cite xref">RFC6877</a>]</span>) where user equipment (UE) such as
-      mobile phones and customer equipment (CE) routers perform the
+      mobile phones and customer edge (CE) routers perform the
       customer-side translator (CLAT) function, providing an IPv4 address and
       default route for applications and tethered devices. Enabling 464XLAT
       allowed mobile operators to transition UE to IPv6-only mode, where UE
@@ -1495,7 +1495,7 @@ li > p:last-of-type:only-child {
       <h2 id="name-terminology">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
       </h2>
-<p id="section-3-1">This document reuses most of the terminology from <span><a href="https://www.rfc-editor.org/rfc/rfc6877#section-2" class="relref">Section 2</a> of [<a href="#RFC6877" class="cite xref">RFC6877</a>]</span> and additionally defines the following terms:<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-1">This document reuses most of the terminology from <span><a href="https://www.rfc-editor.org/rfc/rfc6877#section-2" class="relref">Section 2</a> of [<a href="#RFC6877" class="cite xref">RFC6877</a>]</span> and additionally uses the following terms:<a href="#section-3-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-3-2">
         <dt id="section-3-2.1">CLAT node:</dt>
         <dd style="margin-left: 1.5em" id="section-3-2.2">A node (a host or a router) that performs CLAT
@@ -1519,15 +1519,19 @@ li > p:last-of-type:only-child {
           464XLAT architecture <span>[<a href="#RFC6877" class="cite xref">RFC6877</a>]</span>.<a href="#section-3-2.6" class="pilcrow">¶</a>
 </dd>
         <dd class="break"></dd>
-<dt id="section-3-2.7">Native IPv4 (such as in 'native IPv4 connectivity' or 'native
-          IPv4 default gateway'):</dt>
-        <dd style="margin-left: 1.5em" id="section-3-2.8">IPv4 connectivity provided by the network
-          without using any form of IPv4-as-a-Service or IP address family
-          translation mechanisms (such as 464XLAT).<a href="#section-3-2.8" class="pilcrow">¶</a>
+<dt id="section-3-2.7">NAT44:</dt>
+        <dd style="margin-left: 1.5em" id="section-3-2.8">Network Address Translation from IPv4 to IPv4.<a href="#section-3-2.8" class="pilcrow">¶</a>
 </dd>
         <dd class="break"></dd>
-<dt id="section-3-2.9">ULA:</dt>
-        <dd style="margin-left: 1.5em" id="section-3-2.10">Unique Local Address <span>[<a href="#RFC4193" class="cite xref">RFC4193</a>]</span>.<a href="#section-3-2.10" class="pilcrow">¶</a>
+<dt id="section-3-2.9">Plain IPv4 (such as in 'plain IPv4 connectivity' or 'plain
+          IPv4 default gateway'):</dt>
+        <dd style="margin-left: 1.5em" id="section-3-2.10">IPv4 connectivity provided by the network
+          without using any form of IPv4-as-a-Service or IP address family
+          translation mechanisms (such as 464XLAT).<a href="#section-3-2.10" class="pilcrow">¶</a>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-3-2.11">ULA:</dt>
+        <dd style="margin-left: 1.5em" id="section-3-2.12">Unique Local Address <span>[<a href="#RFC4193" class="cite xref">RFC4193</a>]</span>.<a href="#section-3-2.12" class="pilcrow">¶</a>
 </dd>
       <dd class="break"></dd>
 </dl>
@@ -1540,9 +1544,9 @@ li > p:last-of-type:only-child {
       </h2>
 <p id="section-4-1">For performance and security reasons, CLAT <span class="bcp14">SHOULD NOT</span> be enabled
       (unless explicitly configured otherwise) for an interface if the node
-      has native IPv4 connectivity over that interface (see <a href="#disable" class="auto internal xref">Section 5</a> for more details). Therefore, recommendations
+      has plain IPv4 connectivity over that interface (see <a href="#disable" class="auto internal xref">Section 5</a> for more details). Therefore, recommendations
       provided in this section are only applicable to the IPv6-only interfaces
-      of a given node (i.e., the node has no native IPv4 connectivity via that
+      of a given node (i.e., the node has no plain IPv4 connectivity via that
       interface).<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">To enable CLAT, an IPv6-only node needs to discover the PLAT-side
       translation IPv6 prefix, also known as the NAT64 prefix (see 
@@ -1584,11 +1588,11 @@ li > p:last-of-type:only-child {
       for IPv4-only applications, as such applications cannot benefit from
       464XLAT until CLAT is operational. Therefore it is desirable that the
       node enables CLAT as soon as network support for PLAT is detected while
-      native IPv4 connectivity is not yet detected. Unless configured
+      plain IPv4 connectivity is not yet detected. Unless configured
       otherwise, the node <span class="bcp14">MUST</span> enable CLAT if the node has not already
       obtained a non-link-local IPv4 address by the time it discovers the
       NAT64 prefix. The node <span class="bcp14">SHOULD NOT</span> wait for an explicit (DHCP Option 108)
-      or an implicit (DHCP timeouts) indication that native IPv4 connectivity
+      or an implicit (DHCP timeouts) indication that plain IPv4 connectivity
       is not available. However, to mitigate attacks described in 
       <span><a href="https://www.rfc-editor.org/rfc/rfc7050#section-7" class="relref">Section 7</a> of [<a href="#RFC7050" class="cite xref">RFC7050</a>]</span>, the node <span class="bcp14">MAY</span> delay enabling CLAT if the NAT64
       prefix was discovered via DNS <span>[<a href="#RFC7050" class="cite xref">RFC7050</a>]</span> only. Such a
@@ -1597,7 +1601,7 @@ li > p:last-of-type:only-child {
       length of this optional delay is implementation specific and might, for
       example, be calculated heuristically based on previous observations for
       the given network attachment. Nodes implementing this delay <span class="bcp14">MAY</span> provide
-      a configuration option to disable the delay. If native IPv4 connectivity
+      a configuration option to disable the delay. If plain IPv4 connectivity
       becomes available later for a given interface, the node <span class="bcp14">MUST</span> disable
       CLAT for that interface (unless explicitly configured to keep it
       running) as discussed in the following section.<a href="#section-4-6" class="pilcrow">¶</a></p>
@@ -1611,17 +1615,17 @@ li > p:last-of-type:only-child {
       <h2 id="name-disabling-clat">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-disabling-clat" class="section-name selfRef">Disabling CLAT</a>
       </h2>
-<p id="section-5-1">It is possible that after a CLAT instance has started, native IPv4
+<p id="section-5-1">It is possible that after a CLAT instance has started, plain IPv4
       connectivity becomes available (e.g., an IPv4 address received via
       DHCP). If the node is not explicitly configured to prefer CLAT over
-      native IPv4 by an administrator, the node <span class="bcp14">MUST</span> disable the CLAT instance
-      immediately upon obtaining a native IPv4 default gateway on the
+      plain IPv4 by an administrator, the node <span class="bcp14">MUST</span> disable the CLAT instance
+      immediately upon obtaining a plain IPv4 default gateway on the
       interface served by that instance.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">Disabling CLAT when native IPv4 connectivity is available can be
+<p id="section-5-2">Disabling CLAT when plain IPv4 connectivity is available can be
       impactful for all applications and traffic flows already utilizing CLAT.
       However, disabling CLAT is recommended not only from a performance
       perspective, but also from a security point of view. <a href="#Security" class="auto internal xref">Section 11</a> discusses this aspect in more detail.<a href="#section-5-2" class="pilcrow">¶</a></p>
-<p id="section-5-3">Native IPv4 connectivity, which subsequently causes CLAT to be
+<p id="section-5-3">Plain IPv4 connectivity, which subsequently causes CLAT to be
       disabled, might not be intended by the administrator. It could instead
       be the result of a network misconfiguration (such as accidentally
       enabling IPv4) or an attack (such as a rogue DHCPv4 server). In such
@@ -1635,9 +1639,9 @@ li > p:last-of-type:only-child {
       by default to avoid performance impacts when the likelihood of anyone
       consuming the logs is low.<a href="#section-5-3" class="pilcrow">¶</a></p>
 <p id="section-5-4">There are some corner cases when an administrator might prefer the
-      node to use CLAT even if native IPv4 connectivity is available (e.g.,
+      node to use CLAT even if plain IPv4 connectivity is available (e.g.,
       for performance reasons if IPv4-as-a-Service performs better than
-      native IPv4). This behavior might be desirable for devices that do not
+      plain IPv4). This behavior might be desirable for devices that do not
       move between networks, such as servers or workstations, where the
       administrator might want to have CLAT enabled unconditionally. However,
       for the reasons described above, such behavior <span class="bcp14">MUST</span> be explicitly
@@ -1669,13 +1673,13 @@ li > p:last-of-type:only-child {
         dedicated CLAT IPv4 address, which is then statelessly translated to a
         single, dedicated IPv6 address. In both cases, even with stateful
         NAT44, translation between IPv4 and IPv6 is stateless.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
-<p id="section-6.1-2">This section only applies to a single dedicated IPv4 address which
-        a CLAT instance uses for providing network connectivity only to local
-        applications or using stateful NAT44 when extending network
+<p id="section-6.1-2">This section only applies to a single dedicated IPv4 address that
+a CLAT instance uses either to provide network connectivity to local
+applications or for stateful NAT44 when extending network
         connectivity downstream.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
 <p id="section-6.1-3">A CLAT instance needs a single IPv4 CLAT address and a single
         CLAT-only IPv6 address (which is distinct from the one or more IPv6
-        addresses used by the node running CLAT for its own native IPv6
+        addresses used by the node running CLAT for its own plain IPv6
         connectivity; see <a href="#slaac" class="auto internal xref">Section 6.2.1</a>). A node providing CLAT
         functions to local applications <span class="bcp14">SHOULD</span> use IPv4 addresses from the
         dedicated 192.0.0.0/29 range <span>[<a href="#RFC7335" class="cite xref">RFC7335</a>]</span> because it is
@@ -1797,7 +1801,7 @@ li > p:last-of-type:only-child {
             <li class="normal" id="section-6.2.1-7.2">
               <p id="section-6.2.1-7.2.1">An ICMPv6 error packet from a global IPv6 address (not
               belonging to the NAT64 prefix) might be a response either to
-              native IPv6 traffic from the host or to CLAT traffic (see <span>[<a href="#I-D.ietf-v6ops-icmpext-xlat-v6only-source" class="cite xref">XLAT-SOURCE</a>]</span> for more
+              plain IPv6 traffic from the host or to CLAT traffic (see <span>[<a href="#I-D.ietf-v6ops-icmpext-xlat-v6only-source" class="cite xref">XLAT-SOURCE</a>]</span> for more
               details).<a href="#section-6.2.1-7.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
@@ -1839,7 +1843,7 @@ li > p:last-of-type:only-child {
           </h4>
 <p id="section-6.2.2-1">Reports from the field indicate that some CLAT implementations
           exhibit different behavior for their CLAT IPv6 addresses compared to
-          native IPv6 addresses. While this approach may simplify
+          plain IPv6 addresses. While this approach may simplify
           implementation, it often leads to a degraded user experience, as
           described below. Therefore the node <span class="bcp14">MUST</span> treat its CLAT IPv6
           addresses as any other IPv6 address and comply with <span>[<a href="#RFC4861" class="cite xref">RFC4861</a>]</span> and <span>[<a href="#RFC4862" class="cite xref">RFC4862</a>]</span>. In
@@ -1952,7 +1956,7 @@ li > p:last-of-type:only-child {
       selection algorithm (<span><a href="https://www.rfc-editor.org/rfc/rfc6724#section-5" class="relref">Section 5</a> of [<a href="#RFC6724" class="cite xref">RFC6724</a>]</span>), typically
       results in the policy table (rule 6) and longest prefix match (rule 8)
       being used for prefix selection. This ensures CLAT address selection
-      aligns with default source address selection for native IPv6 flows,
+      aligns with default source address selection for plain IPv6 flows,
       offering the following advantages:<a href="#section-7-9" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7-10.1">
@@ -1982,7 +1986,7 @@ li > p:last-of-type:only-child {
 <p id="section-7-11">Creating a single CLAT instance significantly simplifies the CLAT
       state machine. However, this approach may concentrate all traffic from
       that instance onto the same first-hop router and NAT64 device in some
-      multihomed topologies. As traffic shifts from CLAT to native IPv6, this
+      multihomed topologies. As traffic shifts from CLAT to plain IPv6, this
       drawback becomes less significant and does not justify the added
       complexity of multiple instances.<a href="#section-7-11" class="pilcrow">¶</a></p>
 <div id="renumb">
@@ -2011,10 +2015,10 @@ li > p:last-of-type:only-child {
 </li>
           <li class="normal" id="section-7.1-4.2">
             <p id="section-7.1-4.2.1">The router (or routers) advertising the PIO used to form the
-            CLAT address<a href="#section-7.1-4.2.1" class="pilcrow">¶</a></p>
+            CLAT address has done one of the following:<a href="#section-7.1-4.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7.1-4.2.2.1">
-                <p id="section-7.1-4.2.2.1.1">has changed its state from being reachable or probably
+                <p id="section-7.1-4.2.2.1.1">changed its state from being reachable or probably
                 reachable to being unknown or suspect (i.e., its Neighbor
                 Cache entry moved to the 'INCOMPLETE' state or ceased to
                 exist; see <span><a href="https://www.rfc-editor.org/rfc/rfc4861#section-6.3.6" class="relref">Section 6.3.6</a> of [<a href="#RFC4861" class="cite xref">RFC4861</a>]</span>).<a href="#section-7.1-4.2.2.1.1" class="pilcrow">¶</a></p>
@@ -2174,7 +2178,7 @@ li > p:last-of-type:only-child {
           <p id="section-11-2.2.1">If the attacker intercepts traffic for the NAT64 prefix (e.g., by
           providing the victim with a bogus NAT64 prefix and steering traffic
           for those destinations towards themselves), the attacker might be
-          able to perform man-in-the-middle attacks (an active attack on insecure
+          able to perform on-path attacks (an active attack on insecure
           traffic or hoarding secure traffic for "Harvest Now, Decrypt Later"
           attacks for non-PQC secure traffic; see <span><a href="https://www.rfc-editor.org/rfc/rfc9958#section-7" class="relref">Section 7</a> of [<a href="#RFC9958" class="cite xref">RFC9958</a>]</span>).<a href="#section-11-2.2.1" class="pilcrow">¶</a></p>
 </li>
@@ -2204,7 +2208,7 @@ li > p:last-of-type:only-child {
       risk by recommending that endpoints disable CLAT when the network
       provides non-link-local IPv4 connectivity, as outlined in <a href="#disable" class="auto internal xref">Section 5</a>.<a href="#section-11-5" class="pilcrow">¶</a></p>
 <p id="section-11-6">However, the recommended behavior (disabling CLAT in the presence of
-      native IPv4 connectivity) introduces another attack vector: a rogue
+      plain IPv4 connectivity) introduces another attack vector: a rogue
       DHCPv4 server. An attacker can provide the CLAT node with an IPv4
       address and default gateway, causing the node to disable CLAT. Similar
       to the spoofed PLAT presence case discussed above, a rogue DHCP server
@@ -2215,7 +2219,7 @@ li > p:last-of-type:only-child {
           dropped by the network).<a href="#section-11-7.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-11-7.2">
-          <p id="section-11-7.2.1">A man-in-the-middle attack by acting as an IPv4 default gateway
+          <p id="section-11-7.2.1">An on-path attack by acting as an IPv4 default gateway
           for the victim node.<a href="#section-11-7.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
@@ -2226,15 +2230,15 @@ li > p:last-of-type:only-child {
       deployments. To mitigate rogue DHCPv4 server attacks on CLAT nodes,
       network administrators can deploy DHCPv4-related security features even
       if the network is expected to operate in IPv6-only mode.<a href="#section-11-8" class="pilcrow">¶</a></p>
-<p id="section-11-9">As discussed, disabling CLAT when native IPv4 connectivity is present
+<p id="section-11-9">As discussed, disabling CLAT when plain IPv4 connectivity is present
       helps mitigate RA-based attacks but enables DHCPv4-based attack vectors
       if the network lacks Layer 2 security features. The choice between
-      disabling CLAT when native IPv4 connectivity is present and keeping it
+      disabling CLAT when plain IPv4 connectivity is present and keeping it
       enabled is dictated by the threat model and risk assessment. At the time
       of this document's publication, it is much more likely that an IPv4-only
       network lacks IPv6 security than an IPv6-only network not having IPv4
       Layer 2 security features deployed. Therefore, this document prescribes
-      that the node <span class="bcp14">SHOULD</span> disable CLAT if native IPv4 connectivity is
+      that the node <span class="bcp14">SHOULD</span> disable CLAT if plain IPv4 connectivity is
       present. The choice of <span class="bcp14">SHOULD</span>, rather than <span class="bcp14">MUST</span>, is determined by
       considerations of future compatibility: nodes operating in environments
       where rogue RAs are no more likely than rogue DHCP servers might choose
@@ -2335,17 +2339,13 @@ li > p:last-of-type:only-child {
         <dd>
 <span class="refAuthor">Bao, C.</span>, <span class="refAuthor">Li, X.</span>, <span class="refAuthor">Baker, F.</span>, <span class="refAuthor">Anderson, T.</span>, and <span class="refAuthor">F. Gont</span>, <span class="refTitle">"IP/ICMP Translation Algorithm"</span>, <span class="seriesInfo">RFC 7915</span>, <span class="seriesInfo">DOI 10.17487/RFC7915</span>, <time datetime="2016-06" class="refDate">June 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7915">https://www.rfc-editor.org/info/rfc7915</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC8200">[RFC8200]</dt>
-        <dd>
-<span class="refAuthor">Deering, S.</span> and <span class="refAuthor">R. Hinden</span>, <span class="refTitle">"Internet Protocol, Version 6 (IPv6) Specification"</span>, <span class="seriesInfo">STD 86</span>, <span class="seriesInfo">RFC 8200</span>, <span class="seriesInfo">DOI 10.17487/RFC8200</span>, <time datetime="2017-07" class="refDate">July 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8200">https://www.rfc-editor.org/info/rfc8200</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC8880">[RFC8880]</dt>
-        <dd>
-<span class="refAuthor">Cheshire, S.</span> and <span class="refAuthor">D. Schinazi</span>, <span class="refTitle">"Special Use Domain Name 'ipv4only.arpa'"</span>, <span class="seriesInfo">RFC 8880</span>, <span class="seriesInfo">DOI 10.17487/RFC8880</span>, <time datetime="2020-08" class="refDate">August 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8880">https://www.rfc-editor.org/info/rfc8880</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
         <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8174">https://www.rfc-editor.org/info/rfc8174</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8200">[RFC8200]</dt>
+        <dd>
+<span class="refAuthor">Deering, S.</span> and <span class="refAuthor">R. Hinden</span>, <span class="refTitle">"Internet Protocol, Version 6 (IPv6) Specification"</span>, <span class="seriesInfo">STD 86</span>, <span class="seriesInfo">RFC 8200</span>, <span class="seriesInfo">DOI 10.17487/RFC8200</span>, <time datetime="2017-07" class="refDate">July 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8200">https://www.rfc-editor.org/info/rfc8200</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8585">[RFC8585]</dt>
         <dd>
@@ -2354,6 +2354,10 @@ li > p:last-of-type:only-child {
 <dt id="RFC8781">[RFC8781]</dt>
         <dd>
 <span class="refAuthor">Colitti, L.</span> and <span class="refAuthor">J. Linkova</span>, <span class="refTitle">"Discovering PREF64 in Router Advertisements"</span>, <span class="seriesInfo">RFC 8781</span>, <span class="seriesInfo">DOI 10.17487/RFC8781</span>, <time datetime="2020-04" class="refDate">April 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8781">https://www.rfc-editor.org/info/rfc8781</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8880">[RFC8880]</dt>
+        <dd>
+<span class="refAuthor">Cheshire, S.</span> and <span class="refAuthor">D. Schinazi</span>, <span class="refTitle">"Special Use Domain Name 'ipv4only.arpa'"</span>, <span class="seriesInfo">RFC 8880</span>, <span class="seriesInfo">DOI 10.17487/RFC8880</span>, <time datetime="2020-08" class="refDate">August 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8880">https://www.rfc-editor.org/info/rfc8880</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8925">[RFC8925]</dt>
         <dd>
@@ -2381,7 +2385,7 @@ li > p:last-of-type:only-child {
 <dd class="break"></dd>
 <dt id="RFC10076">[RFC10076]</dt>
       <dd>
-<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Chown, T.</span>, and <span class="refAuthor">J. Duncan</span>, <span class="refTitle">"Prioritizing known-local IPv6 ULAs through address selection policy"</span>, <span class="seriesInfo">RFC 10076</span>, <span class="seriesInfo">DOI 10.17487/RFC10076</span>, <time datetime="2026-06" class="refDate">June 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc10076">https://www.rfc-editor.org/info/rfc10076</a>&gt;</span>. </dd>
+<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Chown, T.</span>, and <span class="refAuthor">J. Duncan</span>, <span class="refTitle">"Prioritizing Known-Local IPv6 ULAs Through Address Selection Policy"</span>, <span class="seriesInfo">RFC 10076</span>, <span class="seriesInfo">DOI 10.17487/RFC10076</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc10076">https://www.rfc-editor.org/info/rfc10076</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -2390,6 +2394,18 @@ li > p:last-of-type:only-child {
 <a href="#section-14.2" class="section-number selfRef">14.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="I-D.ietf-v6ops-6mops">[6MOPS]</dt>
+        <dd>
+<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Caletka, O.</span>, and <span class="refAuthor">J. Linkova</span>, <span class="refTitle">"IPv6-mostly Networks: Deployment and Operations Considerations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-6mops-14</span>, <time datetime="2026-12-07" class="refDate">7 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-14">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-14</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-masque-connect-ip-dns">[CONNECT-IP-PREF64]</dt>
+        <dd>
+<span class="refAuthor">Schinazi, D.</span> and <span class="refAuthor">Y. Rosomakho</span>, <span class="refTitle">"DNS and PREF64 Configuration for Proxying IP in HTTP"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-masque-connect-ip-dns-07</span>, <time datetime="2026-10-13" class="refDate">13 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-masque-connect-ip-dns-07">https://datatracker.ietf.org/doc/html/draft-ietf-masque-connect-ip-dns-07</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.link-6man-gulla">[GULLA]</dt>
+        <dd>
+<span class="refAuthor">Linkova, J.</span>, <span class="refTitle">"Using Prefix-Specific Link-Local Addresses to Improve SLAAC Robustness"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-link-6man-gulla-01</span>, <time datetime="2025-03-03" class="refDate">3 March 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-link-6man-gulla-01">https://datatracker.ietf.org/doc/html/draft-link-6man-gulla-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC1071">[RFC1071]</dt>
         <dd>
 <span class="refAuthor">Braden, R.</span>, <span class="refAuthor">Borman, D.</span>, and <span class="refAuthor">C. Partridge</span>, <span class="refTitle">"Computing the Internet checksum"</span>, <span class="seriesInfo">RFC 1071</span>, <span class="seriesInfo">DOI 10.17487/RFC1071</span>, <time datetime="1988-09" class="refDate">September 1988</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc1071">https://www.rfc-editor.org/info/rfc1071</a>&gt;</span>. </dd>
@@ -2439,20 +2455,8 @@ li > p:last-of-type:only-child {
 <span class="refAuthor">Gont, F.</span>, <span class="refAuthor">Zorz, J.</span>, and <span class="refAuthor">R. Patterson</span>, <span class="refTitle">"Improving the Robustness of Stateless Address Autoconfiguration (SLAAC) to Flash Renumbering Events"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-6man-slaac-renum-14</span>, <time datetime="2026-07-05" class="refDate">5 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-6man-slaac-renum-14">https://datatracker.ietf.org/doc/html/draft-ietf-6man-slaac-renum-14</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-v6ops-icmpext-xlat-v6only-source">[XLAT-SOURCE]</dt>
-        <dd>
-<span class="refAuthor">Lamparter, D. E.</span> and <span class="refAuthor">J. Linkova</span>, <span class="refTitle">"Using Dummy IPv4 Address and Node Identification Extensions for IP/ICMP translators (XLATs)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-icmpext-xlat-v6only-source-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-icmpext-xlat-v6only-source-03">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-icmpext-xlat-v6only-source-03</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-masque-connect-ip-dns">[CONNECT-IP-PREF64]</dt>
-        <dd>
-<span class="refAuthor">Schinazi, D.</span> and <span class="refAuthor">Y. Rosomakho</span>, <span class="refTitle">"DNS and PREF64 Configuration for Proxying IP in HTTP"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-masque-connect-ip-dns-07</span>, <time datetime="2026-10-13" class="refDate">13 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-masque-connect-ip-dns-07">https://datatracker.ietf.org/doc/html/draft-ietf-masque-connect-ip-dns-07</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-v6ops-6mops">[6MOPS]</dt>
-        <dd>
-<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Caletka, O.</span>, and <span class="refAuthor">J. Linkova</span>, <span class="refTitle">"IPv6-mostly Networks: Deployment and Operations Considerations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-6mops-12</span>, <time datetime="2026-10-29" class="refDate">29 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-12">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-6mops-12</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.link-6man-gulla">[GULLA]</dt>
       <dd>
-<span class="refAuthor">Linkova, J.</span>, <span class="refTitle">"Using Prefix-Specific Link-Local Addresses to Improve SLAAC Robustness"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-link-6man-gulla-01</span>, <time datetime="2025-03-03" class="refDate">3 March 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-link-6man-gulla-01">https://datatracker.ietf.org/doc/html/draft-link-6man-gulla-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Lamparter, D. E.</span> and <span class="refAuthor">J. Linkova</span>, <span class="refTitle">"Using Dummy IPv4 Address and Node Identification Extensions for IP/ICMP translators (XLATs)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-v6ops-icmpext-xlat-v6only-source-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-icmpext-xlat-v6only-source-03">https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-icmpext-xlat-v6only-source-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>

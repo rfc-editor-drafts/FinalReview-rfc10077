@@ -7,10 +7,10 @@ Request for Comments: 10077                                   J. Linkova
 Updates: 6877, 8585                                               Google
 Category: Standards Track                                      T. Jensen
 ISSN: 2070-1721                                               Cloudflare
-                                                           November 2026
+                                                           December 2026
 
 
-       464XLAT Customer-side Translator (CLAT): Node Behavior and
+       464XLAT Customer-Side Translator (CLAT): Node Behavior and
                             Recommendations
 
 Abstract
@@ -86,7 +86,7 @@ Table of Contents
 
    464XLAT is widely deployed in 3GPP networks (as described in
    Section 4.2 of [RFC6877]) where user equipment (UE) such as mobile
-   phones and customer equipment (CE) routers perform the customer-side
+   phones and customer edge (CE) routers perform the customer-side
    translator (CLAT) function, providing an IPv4 address and default
    route for applications and tethered devices.  Enabling 464XLAT
    allowed mobile operators to transition UE to IPv6-only mode, where UE
@@ -139,7 +139,7 @@ Table of Contents
 3.  Terminology
 
    This document reuses most of the terminology from Section 2 of
-   [RFC6877] and additionally defines the following terms:
+   [RFC6877] and additionally uses the following terms:
 
    CLAT node:  A node (a host or a router) that performs CLAT functions
       by running one or multiple CLAT instances (e.g., one CLAT instance
@@ -157,7 +157,9 @@ Table of Contents
       NAT64 [RFC6146] as it is required by the 464XLAT architecture
       [RFC6877].
 
-   Native IPv4 (such as in 'native IPv4 connectivity' or 'native IPv4
+   NAT44:  Network Address Translation from IPv4 to IPv4.
+
+   Plain IPv4 (such as in 'plain IPv4 connectivity' or 'plain IPv4
    default gateway'):  IPv4 connectivity provided by the network without
       using any form of IPv4-as-a-Service or IP address family
       translation mechanisms (such as 464XLAT).
@@ -168,10 +170,10 @@ Table of Contents
 
    For performance and security reasons, CLAT SHOULD NOT be enabled
    (unless explicitly configured otherwise) for an interface if the node
-   has native IPv4 connectivity over that interface (see Section 5 for
+   has plain IPv4 connectivity over that interface (see Section 5 for
    more details).  Therefore, recommendations provided in this section
    are only applicable to the IPv6-only interfaces of a given node
-   (i.e., the node has no native IPv4 connectivity via that interface).
+   (i.e., the node has no plain IPv4 connectivity via that interface).
 
    To enable CLAT, an IPv6-only node needs to discover the PLAT-side
    translation IPv6 prefix, also known as the NAT64 prefix (see
@@ -217,23 +219,23 @@ Table of Contents
    for IPv4-only applications, as such applications cannot benefit from
    464XLAT until CLAT is operational.  Therefore it is desirable that
    the node enables CLAT as soon as network support for PLAT is detected
-   while native IPv4 connectivity is not yet detected.  Unless
-   configured otherwise, the node MUST enable CLAT if the node has not
-   already obtained a non-link-local IPv4 address by the time it
-   discovers the NAT64 prefix.  The node SHOULD NOT wait for an explicit
-   (DHCP Option 108) or an implicit (DHCP timeouts) indication that
-   native IPv4 connectivity is not available.  However, to mitigate
-   attacks described in Section 7 of [RFC7050], the node MAY delay
-   enabling CLAT if the NAT64 prefix was discovered via DNS [RFC7050]
-   only.  Such a delay minimizes the chance of temporary control of
-   traffic by an attacker at the expense of delayed IPv4 connectivity
-   through CLAT.  The length of this optional delay is implementation
-   specific and might, for example, be calculated heuristically based on
-   previous observations for the given network attachment.  Nodes
-   implementing this delay MAY provide a configuration option to disable
-   the delay.  If native IPv4 connectivity becomes available later for a
-   given interface, the node MUST disable CLAT for that interface
-   (unless explicitly configured to keep it running) as discussed in the
+   while plain IPv4 connectivity is not yet detected.  Unless configured
+   otherwise, the node MUST enable CLAT if the node has not already
+   obtained a non-link-local IPv4 address by the time it discovers the
+   NAT64 prefix.  The node SHOULD NOT wait for an explicit (DHCP Option
+   108) or an implicit (DHCP timeouts) indication that plain IPv4
+   connectivity is not available.  However, to mitigate attacks
+   described in Section 7 of [RFC7050], the node MAY delay enabling CLAT
+   if the NAT64 prefix was discovered via DNS [RFC7050] only.  Such a
+   delay minimizes the chance of temporary control of traffic by an
+   attacker at the expense of delayed IPv4 connectivity through CLAT.
+   The length of this optional delay is implementation specific and
+   might, for example, be calculated heuristically based on previous
+   observations for the given network attachment.  Nodes implementing
+   this delay MAY provide a configuration option to disable the delay.
+   If plain IPv4 connectivity becomes available later for a given
+   interface, the node MUST disable CLAT for that interface (unless
+   explicitly configured to keep it running) as discussed in the
    following section.
 
    If the node supports multiple IPv4 continuity solutions, the node
@@ -242,20 +244,20 @@ Table of Contents
 
 5.  Disabling CLAT
 
-   It is possible that after a CLAT instance has started, native IPv4
+   It is possible that after a CLAT instance has started, plain IPv4
    connectivity becomes available (e.g., an IPv4 address received via
    DHCP).  If the node is not explicitly configured to prefer CLAT over
-   native IPv4 by an administrator, the node MUST disable the CLAT
-   instance immediately upon obtaining a native IPv4 default gateway on
+   plain IPv4 by an administrator, the node MUST disable the CLAT
+   instance immediately upon obtaining a plain IPv4 default gateway on
    the interface served by that instance.
 
-   Disabling CLAT when native IPv4 connectivity is available can be
+   Disabling CLAT when plain IPv4 connectivity is available can be
    impactful for all applications and traffic flows already utilizing
    CLAT.  However, disabling CLAT is recommended not only from a
    performance perspective, but also from a security point of view.
    Section 11 discusses this aspect in more detail.
 
-   Native IPv4 connectivity, which subsequently causes CLAT to be
+   Plain IPv4 connectivity, which subsequently causes CLAT to be
    disabled, might not be intended by the administrator.  It could
    instead be the result of a network misconfiguration (such as
    accidentally enabling IPv4) or an attack (such as a rogue DHCPv4
@@ -271,9 +273,9 @@ Table of Contents
    is low.
 
    There are some corner cases when an administrator might prefer the
-   node to use CLAT even if native IPv4 connectivity is available (e.g.,
+   node to use CLAT even if plain IPv4 connectivity is available (e.g.,
    for performance reasons if IPv4-as-a-Service performs better than
-   native IPv4).  This behavior might be desirable for devices that do
+   plain IPv4).  This behavior might be desirable for devices that do
    not move between networks, such as servers or workstations, where the
    administrator might want to have CLAT enabled unconditionally.
    However, for the reasons described above, such behavior MUST be
@@ -299,14 +301,14 @@ Table of Contents
    dedicated IPv6 address.  In both cases, even with stateful NAT44,
    translation between IPv4 and IPv6 is stateless.
 
-   This section only applies to a single dedicated IPv4 address which a
-   CLAT instance uses for providing network connectivity only to local
-   applications or using stateful NAT44 when extending network
+   This section only applies to a single dedicated IPv4 address that a
+   CLAT instance uses either to provide network connectivity to local
+   applications or for stateful NAT44 when extending network
    connectivity downstream.
 
    A CLAT instance needs a single IPv4 CLAT address and a single CLAT-
    only IPv6 address (which is distinct from the one or more IPv6
-   addresses used by the node running CLAT for its own native IPv6
+   addresses used by the node running CLAT for its own plain IPv6
    connectivity; see Section 6.2.1).  A node providing CLAT functions to
    local applications SHOULD use IPv4 addresses from the dedicated
    192.0.0.0/29 range [RFC7335] because it is reserved for IPv4
@@ -412,7 +414,7 @@ Table of Contents
       by a CLAT instance.
 
    *  An ICMPv6 error packet from a global IPv6 address (not belonging
-      to the NAT64 prefix) might be a response either to native IPv6
+      to the NAT64 prefix) might be a response either to plain IPv6
       traffic from the host or to CLAT traffic (see [XLAT-SOURCE] for
       more details).
 
@@ -450,7 +452,7 @@ Table of Contents
 
    Reports from the field indicate that some CLAT implementations
    exhibit different behavior for their CLAT IPv6 addresses compared to
-   native IPv6 addresses.  While this approach may simplify
+   plain IPv6 addresses.  While this approach may simplify
    implementation, it often leads to a degraded user experience, as
    described below.  Therefore the node MUST treat its CLAT IPv6
    addresses as any other IPv6 address and comply with [RFC4861] and
@@ -562,7 +564,7 @@ Table of Contents
    selection algorithm (Section 5 of [RFC6724]), typically results in
    the policy table (rule 6) and longest prefix match (rule 8) being
    used for prefix selection.  This ensures CLAT address selection
-   aligns with default source address selection for native IPv6 flows,
+   aligns with default source address selection for plain IPv6 flows,
    offering the following advantages:
 
    *  When using the well-known NAT64 prefix (64:ff9b::/96), non-ULA
@@ -587,7 +589,7 @@ Table of Contents
    Creating a single CLAT instance significantly simplifies the CLAT
    state machine.  However, this approach may concentrate all traffic
    from that instance onto the same first-hop router and NAT64 device in
-   some multihomed topologies.  As traffic shifts from CLAT to native
+   some multihomed topologies.  As traffic shifts from CLAT to plain
    IPv6, this drawback becomes less significant and does not justify the
    added complexity of multiple instances.
 
@@ -615,12 +617,12 @@ Table of Contents
       invalid [RFC4862].
 
    *  The router (or routers) advertising the PIO used to form the CLAT
-      address
+      address has done one of the following:
 
-      -  has changed its state from being reachable or probably
-         reachable to being unknown or suspect (i.e., its Neighbor Cache
-         entry moved to the 'INCOMPLETE' state or ceased to exist; see
-         Section 6.3.6 of [RFC4861]).
+      -  changed its state from being reachable or probably reachable to
+         being unknown or suspect (i.e., its Neighbor Cache entry moved
+         to the 'INCOMPLETE' state or ceased to exist; see Section 6.3.6
+         of [RFC4861]).
 
       -  ceased to be a router (see Section 7.3.3 of [RFC4861]).
 
@@ -754,10 +756,10 @@ Table of Contents
    *  If the attacker intercepts traffic for the NAT64 prefix (e.g., by
       providing the victim with a bogus NAT64 prefix and steering
       traffic for those destinations towards themselves), the attacker
-      might be able to perform man-in-the-middle attacks (an active
-      attack on insecure traffic or hoarding secure traffic for "Harvest
-      Now, Decrypt Later" attacks for non-PQC secure traffic; see
-      Section 7 of [RFC9958]).
+      might be able to perform on-path attacks (an active attack on
+      insecure traffic or hoarding secure traffic for "Harvest Now,
+      Decrypt Later" attacks for non-PQC secure traffic; see Section 7
+      of [RFC9958]).
 
    Rogue RAs can also disturb traffic to destinations that support both
    IPv4 and IPv6 by causing IPv6 through an attacker's PLAT to be used
@@ -788,7 +790,7 @@ Table of Contents
    non-link-local IPv4 connectivity, as outlined in Section 5.
 
    However, the recommended behavior (disabling CLAT in the presence of
-   native IPv4 connectivity) introduces another attack vector: a rogue
+   plain IPv4 connectivity) introduces another attack vector: a rogue
    DHCPv4 server.  An attacker can provide the CLAT node with an IPv4
    address and default gateway, causing the node to disable CLAT.
    Similar to the spoofed PLAT presence case discussed above, a rogue
@@ -797,8 +799,8 @@ Table of Contents
    *  A denial-of-service attack (as the victim's IPv4 traffic will be
       dropped by the network).
 
-   *  A man-in-the-middle attack by acting as an IPv4 default gateway
-      for the victim node.
+   *  An on-path attack by acting as an IPv4 default gateway for the
+      victim node.
 
    It should be noted that such attacks are not specific to the CLAT
    scenario and can occur in IPv4-only or dual-stack networks as well.
@@ -809,16 +811,16 @@ Table of Contents
    features even if the network is expected to operate in IPv6-only
    mode.
 
-   As discussed, disabling CLAT when native IPv4 connectivity is present
+   As discussed, disabling CLAT when plain IPv4 connectivity is present
    helps mitigate RA-based attacks but enables DHCPv4-based attack
    vectors if the network lacks Layer 2 security features.  The choice
-   between disabling CLAT when native IPv4 connectivity is present and
+   between disabling CLAT when plain IPv4 connectivity is present and
    keeping it enabled is dictated by the threat model and risk
    assessment.  At the time of this document's publication, it is much
    more likely that an IPv4-only network lacks IPv6 security than an
    IPv6-only network not having IPv4 Layer 2 security features deployed.
    Therefore, this document prescribes that the node SHOULD disable CLAT
-   if native IPv4 connectivity is present.  The choice of SHOULD, rather
+   if plain IPv4 connectivity is present.  The choice of SHOULD, rather
    than MUST, is determined by considerations of future compatibility:
    nodes operating in environments where rogue RAs are no more likely
    than rogue DHCP servers might choose to keep CLAT enabled, while
@@ -919,18 +921,14 @@ Table of Contents
               DOI 10.17487/RFC7915, June 2016,
               <https://www.rfc-editor.org/info/rfc7915>.
 
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/info/rfc8174>.
+
    [RFC8200]  Deering, S. and R. Hinden, "Internet Protocol, Version 6
               (IPv6) Specification", STD 86, RFC 8200,
               DOI 10.17487/RFC8200, July 2017,
               <https://www.rfc-editor.org/info/rfc8200>.
-
-   [RFC8880]  Cheshire, S. and D. Schinazi, "Special Use Domain Name
-              'ipv4only.arpa'", RFC 8880, DOI 10.17487/RFC8880, August
-              2020, <https://www.rfc-editor.org/info/rfc8880>.
-
-   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
-              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
-              May 2017, <https://www.rfc-editor.org/info/rfc8174>.
 
    [RFC8585]  Palet Martinez, J., Liu, H. M.-H., and M. Kawashima,
               "Requirements for IPv6 Customer Edge Routers to Support
@@ -940,6 +938,10 @@ Table of Contents
    [RFC8781]  Colitti, L. and J. Linkova, "Discovering PREF64 in Router
               Advertisements", RFC 8781, DOI 10.17487/RFC8781, April
               2020, <https://www.rfc-editor.org/info/rfc8781>.
+
+   [RFC8880]  Cheshire, S. and D. Schinazi, "Special Use Domain Name
+              'ipv4only.arpa'", RFC 8880, DOI 10.17487/RFC8880, August
+              2020, <https://www.rfc-editor.org/info/rfc8880>.
 
    [RFC8925]  Colitti, L., Linkova, J., Richardson, M., and T.
               Mrugalski, "IPv6-Only Preferred Option for DHCPv4",
@@ -973,11 +975,30 @@ Table of Contents
               January 2026, <https://www.rfc-editor.org/info/rfc9915>.
 
    [RFC10076] Buraglio, N., Chown, T., and J. Duncan, "Prioritizing
-              known-local IPv6 ULAs through address selection policy",
-              RFC 10076, DOI 10.17487/RFC10076, June 2026,
+              Known-Local IPv6 ULAs Through Address Selection Policy",
+              RFC 10076, DOI 10.17487/RFC10076, November 2026,
               <https://www.rfc-editor.org/info/rfc10076>.
 
 14.2.  Informative References
+
+   [6MOPS]    Buraglio, N., Caletka, O., and J. Linkova, "IPv6-mostly
+              Networks: Deployment and Operations Considerations", Work
+              in Progress, Internet-Draft, draft-ietf-v6ops-6mops-14, 7
+              December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-v6ops-6mops-14>.
+
+   [CONNECT-IP-PREF64]
+              Schinazi, D. and Y. Rosomakho, "DNS and PREF64
+              Configuration for Proxying IP in HTTP", Work in Progress,
+              Internet-Draft, draft-ietf-masque-connect-ip-dns-07, 13
+              October 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-masque-connect-ip-dns-07>.
+
+   [GULLA]    Linkova, J., "Using Prefix-Specific Link-Local Addresses
+              to Improve SLAAC Robustness", Work in Progress, Internet-
+              Draft, draft-link-6man-gulla-01, 3 March 2025,
+              <https://datatracker.ietf.org/doc/html/draft-link-6man-
+              gulla-01>.
 
    [RFC1071]  Braden, R., Borman, D., and C. Partridge, "Computing the
               Internet checksum", RFC 1071, DOI 10.17487/RFC1071,
@@ -1046,25 +1067,6 @@ Table of Contents
               v6ops-icmpext-xlat-v6only-source-03, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-v6ops-
               icmpext-xlat-v6only-source-03>.
-
-   [CONNECT-IP-PREF64]
-              Schinazi, D. and Y. Rosomakho, "DNS and PREF64
-              Configuration for Proxying IP in HTTP", Work in Progress,
-              Internet-Draft, draft-ietf-masque-connect-ip-dns-07, 13
-              October 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-masque-connect-ip-dns-07>.
-
-   [6MOPS]    Buraglio, N., Caletka, O., and J. Linkova, "IPv6-mostly
-              Networks: Deployment and Operations Considerations", Work
-              in Progress, Internet-Draft, draft-ietf-v6ops-6mops-12, 29
-              October 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-v6ops-6mops-12>.
-
-   [GULLA]    Linkova, J., "Using Prefix-Specific Link-Local Addresses
-              to Improve SLAAC Robustness", Work in Progress, Internet-
-              Draft, draft-link-6man-gulla-01, 3 March 2025,
-              <https://datatracker.ietf.org/doc/html/draft-link-6man-
-              gulla-01>.
 
 Acknowledgements
 

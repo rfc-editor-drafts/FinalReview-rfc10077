@@ -1030,28 +1030,7 @@ applications or for stateful NAT44 when extending network
         <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9686.xml"/>
         <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9872.xml"/>
         <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9915.xml"/>
-        <!-- [RFC10076]
-             draft-ietf-6man-rfc6724-update-25
-             companion doc RFC 10076
-             "blocked" in Final Review as of 11/06/26
-        -->
-        <reference anchor="RFC10076" target="https://www.rfc-editor.org/info/rfc10076">
-          <front>
-            <title>Prioritizing known-local IPv6 ULAs through address selection policy</title>
-            <author initials="N." surname="Buraglio" fullname="Nick Buraglio">
-              <organization>Energy Sciences Network</organization>
-            </author>
-            <author initials="T." surname="Chown" fullname="Tim Chown">
-              <organization>Jisc</organization>
-            </author>
-            <author initials="J." surname="Duncan" fullname="Jeremy Duncan">
-              <organization>Tachyon Dynamics</organization>
-            </author>
-            <date month='June' year='2026'/>
-          </front>
-          <seriesInfo name="RFC" value="10076"/>
-          <seriesInfo name="DOI" value="10.17487/RFC10076"/>
-        </reference>
+        <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.10076.xml"/>
       </references>
 
       <references>

@@ -10,7 +10,7 @@
 <rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" docName="draft-ietf-v6ops-claton-16" number="10077" ipr="trust200902" obsoletes="" submissionType="IETF" updates="6877, 8585" version="3" xml:lang="en" consensus="true" symRefs="true" sortRefs="true" tocInclude="true">
 
   <front>
-    <title abbrev="CLAT">464XLAT Customer-side Translator (CLAT): Node
+    <title abbrev="CLAT">464XLAT Customer-Side Translator (CLAT): Node
     Behavior and Recommendations</title>
     <seriesInfo name="RFC" value="10077"/>
     <author fullname="Lorenzo Colitti" initials="L." surname="Colitti">
@@ -24,7 +24,7 @@
       </address>
     </author>
 
-    <author fullname="Jen Linkova" initials="J" surname="Linkova">
+    <author fullname="Jen Linkova" initials="J." surname="Linkova">
       <organization>Google</organization>
       <address>
         <postal>
@@ -1046,30 +1046,10 @@ applications or for stateful NAT44 when extending network
         <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8900.xml"/>
         <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.8978.xml"/>
         <xi:include href="https://www.rfc-editor.org/refs/bibxml/reference.RFC.9958.xml"/>
-        <!-- [I-D.ietf-6man-slaac-renum]
-             draft-ietf-6man-slaac-renum-14
-             IESG State: I-D Exists as of 11/06/26
-        -->
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-6man-slaac-renum.xml"/>
-        <!-- [I-D.ietf-v6ops-icmpext-xlat-v6only-source]
-             draft-ietf-v6ops-icmpext-xlat-v6only-source-03
-             IESG State:  I-D exists as of 11/05/26
-        -->
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-v6ops-icmpext-xlat-v6only-source.xml"/>
-        <!-- [I-D.ietf-masque-connect-ip-dns]
-             draft-ietf-masque-connect-ip-dns-07
-             IESG State: I-D Exists as of 11/05/26
-        -->
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-masque-connect-ip-dns.xml"/>
-        <!-- [I-D.ietf-v6ops-6mops]
-             draft-ietf-v6ops-6mops-12
-             IESG State: In Last Call (ends 2026-11-12) as of 11/05/26
-        -->
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-v6ops-6mops.xml"/>
-        <!-- [I-D.link-6man-gulla]
-             draft-link-6man-gulla-01
-             IESG State: Expired 4 September 2025 as of 11/05/26
-        -->
         <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.link-6man-gulla.xml"/>
       </references>
     </references>

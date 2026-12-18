@@ -10,7 +10,7 @@ ISSN: 2070-1721                                               Cloudflare
                                                            December 2026
 
 
-       464XLAT Customer-Side Translator (CLAT): Node Behavior and
+       464XLAT Customer-side Translator (CLAT): Node Behavior and
                             Recommendations
 
 Abstract

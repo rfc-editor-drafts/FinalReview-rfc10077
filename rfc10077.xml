@@ -10,7 +10,7 @@
 <rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="std" docName="draft-ietf-v6ops-claton-16" number="10077" ipr="trust200902" obsoletes="" submissionType="IETF" updates="6877, 8585" version="3" xml:lang="en" consensus="true" symRefs="true" sortRefs="true" tocInclude="true">
 
   <front>
-    <title abbrev="claton">464XLAT Customer-side Translator (CLAT): Node
+    <title abbrev="CLAT">464XLAT Customer-side Translator (CLAT): Node
     Behavior and Recommendations</title>
     <seriesInfo name="RFC" value="10077"/>
     <author fullname="Lorenzo Colitti" initials="L." surname="Colitti">

@@ -226,7 +226,7 @@
 
       <t>Any delay in enabling CLAT on an IPv6-only node would be impactful
       for IPv4-only applications, as such applications cannot benefit from
-      464XLAT until CLAT is operational. Therefore it is desirable that the
+      464XLAT until CLAT is operational. Therefore, it is desirable that the
       node enables CLAT as soon as network support for PLAT is detected while
       plain IPv4 connectivity is not yet detected. Unless configured
       otherwise, the node <bcp14>MUST</bcp14> enable CLAT if the node has not already
@@ -434,7 +434,7 @@ applications or for stateful NAT44 when extending network
             </li>
 
             <li>
-              <t>An IPv6 UDP packet from the CLAT IPv6 address, port 12345 to
+              <t>An IPv6 UDP packet from the CLAT IPv6 address, port number 12345 to
               [64:ff9b::203.0.113.8]:53</t>
             </li>
           </ul>
@@ -595,7 +595,7 @@ applications or for stateful NAT44 when extending network
       <t>The Provisioning Domain (PvD) architecture <xref target="RFC7556" />
       provides a mechanism for a PvD-aware node to operate correctly in such
       scenarios (see <xref target="RFC8801" />). However, at the time of
-      writing PvD, support is uncommon for host operating systems, and PvD
+      writing, PvD support is uncommon for host operating systems, and PvD
       support is not widely deployed by network operators. Therefore this
       document focuses on scenarios when the node is not PvD aware.</t>
 
@@ -745,7 +745,7 @@ applications or for stateful NAT44 when extending network
       Therefore, the CLAT instance <bcp14>SHOULD</bcp14> present IPv4-only applications with
       an IPv4 MTU that is 28 bytes smaller than the IPv6 MTU of the interface
       the instance is running on because anything higher risks undesirable IP
-      fragmentation <xref target="RFC8900" /> and anything lower artifically
+      fragmentation <xref target="RFC8900" /> and anything lower artificially
       restricts packet sizes for no benefit.</t>
     </section>
 

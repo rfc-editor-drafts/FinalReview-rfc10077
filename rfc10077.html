@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>RFC 10077: 464XLAT Customer-side Translator (CLAT): Node Behavior and Recommendations</title>
+<title>RFC 10077: 464XLAT Customer-Side Translator (CLAT): Node Behavior and Recommendations</title>
 <meta content="Lorenzo Colitti" name="author">
 <meta content="Jen Linkova" name="author">
 <meta content="Tommy Jensen" name="author">
@@ -1287,7 +1287,7 @@ li > p:last-of-type:only-child {
 </dl>
 </div>
 <h1 id="rfcnum">RFC 10077</h1>
-<h1 id="title">464XLAT Customer-side Translator (CLAT): Node Behavior and Recommendations</h1>
+<h1 id="title">464XLAT Customer-Side Translator (CLAT): Node Behavior and Recommendations</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">464XLAT defines an architecture for providing IPv4 connectivity
@@ -1586,7 +1586,7 @@ li > p:last-of-type:only-child {
       manually or otherwise.<a href="#section-4-5" class="pilcrow">¶</a></p>
 <p id="section-4-6">Any delay in enabling CLAT on an IPv6-only node would be impactful
       for IPv4-only applications, as such applications cannot benefit from
-      464XLAT until CLAT is operational. Therefore it is desirable that the
+      464XLAT until CLAT is operational. Therefore, it is desirable that the
       node enables CLAT as soon as network support for PLAT is detected while
       plain IPv4 connectivity is not yet detected. Unless configured
       otherwise, the node <span class="bcp14">MUST</span> enable CLAT if the node has not already
@@ -1784,7 +1784,7 @@ applications or for stateful NAT44 when extending network
               <p id="section-6.2.1-5.1.1">An IPv4 UDP packet from 192.0.0.4:12345 to 203.0.113.8:53<a href="#section-6.2.1-5.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-6.2.1-5.2">
-              <p id="section-6.2.1-5.2.1">An IPv6 UDP packet from the CLAT IPv6 address, port 12345 to
+              <p id="section-6.2.1-5.2.1">An IPv6 UDP packet from the CLAT IPv6 address, port number 12345 to
               [64:ff9b::203.0.113.8]:53<a href="#section-6.2.1-5.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
@@ -1927,7 +1927,7 @@ applications or for stateful NAT44 when extending network
 <p id="section-7-3">The Provisioning Domain (PvD) architecture <span>[<a href="#RFC7556" class="cite xref">RFC7556</a>]</span>
       provides a mechanism for a PvD-aware node to operate correctly in such
       scenarios (see <span>[<a href="#RFC8801" class="cite xref">RFC8801</a>]</span>). However, at the time of
-      writing PvD, support is uncommon for host operating systems, and PvD
+      writing, PvD support is uncommon for host operating systems, and PvD
       support is not widely deployed by network operators. Therefore this
       document focuses on scenarios when the node is not PvD aware.<a href="#section-7-3" class="pilcrow">¶</a></p>
 <p id="section-7-4">This document does not aim to define CLAT behavior for every possible
@@ -2058,7 +2058,7 @@ applications or for stateful NAT44 when extending network
       Therefore, the CLAT instance <span class="bcp14">SHOULD</span> present IPv4-only applications with
       an IPv4 MTU that is 28 bytes smaller than the IPv6 MTU of the interface
       the instance is running on because anything higher risks undesirable IP
-      fragmentation <span>[<a href="#RFC8900" class="cite xref">RFC8900</a>]</span> and anything lower artifically
+      fragmentation <span>[<a href="#RFC8900" class="cite xref">RFC8900</a>]</span> and anything lower artificially
       restricts packet sizes for no benefit.<a href="#section-8-1" class="pilcrow">¶</a></p>
 </section>
 <div id="update">
